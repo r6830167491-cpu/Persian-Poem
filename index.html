@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مکتب شعر | گنجینه شعر فارسی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ef;color:#30271f;font-family:Tahoma,sans-serif;line-height:2}
+header{background:#33251f;color:white;padding:28px 16px;text-align:center}
+header h1{font-size:32px;margin:0;color:#e8c58b}
+nav{background:#49372c;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{text-align:center;padding:65px 20px;background:#eee4d5}
+.hero h2{font-size:27px;color:#70452d}
+button{background:#805637;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}
+section{padding:35px 20px;max-width:900px;margin:auto}
+h2{color:#805637}
+.poem{background:white;padding:20px;margin:15px 0;border-radius:12px;border:1px solid #e5d8c7}
+.poem h3{color:#9b6740}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #cbbba9;border-radius:8px;font-family:inherit}
+textarea{min-height:130px}
+footer{text-align:center;background:#33251f;color:white;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>مکتب شعر</h1>
+<p>خانه‌ای برای واژه‌ها، اندیشه‌ها و احساس‌ها</p>
+</header>
+
+<nav>
+<a href="#home">خانه</a>
+<a href="#about">درباره ما</a>
+<a href="#poems">گنجینه اشعار</a>
+<a href="#submit">ارسال شعر</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>به جهان بی‌انتهای شعر خوش آمدید</h2>
+<p>جایی برای پاسداشت زبان فارسی و شکوفایی استعدادهای ادبی</p>
+<a href="#poems"><button>ورود به گنجینه اشعار</button></a>
+</div>
+
+<section id="about">
+<h2>درباره مکتب شعر</h2>
+<p>مکتب شعر فضایی برای گردهمایی دوستداران ادبیات فارسی است؛
+جایی که شاعران می‌توانند آثار خود را به اشتراک بگذارند،
+با یکدیگر آشنا شوند و در حفظ میراث ادبی بکوشند.</p>
+</section>
+
+<section id="poems">
+<h2>گنجینه اشعار</h2>
+<div class="poem">
+<h3>شعر نخست</h3>
+<p>به نام آن‌که جان را روشنی داد<br>
+چراغ عشق را در دل برافروخت</p>
+</div>
+<div class="poem">
+<h3>شعر دوم</h3>
+<p>دلا در جست‌وجوی نور برخیز<br>
+که فردا از امید امروز خیزد</p>
+</div>
+</section>
+
+<section id="submit">
+<h2>ارسال شعر</h2>
+<p>شعر خود را برای بررسی و انتشار ارسال کنید.</p>
+<form onsubmit="event.preventDefault();alert('برای انتشار شعر، در نسخه بعدی سامانه ارسال را راه‌اندازی می‌کنیم.');">
+<input type="text" placeholder="نام شاعر" required>
+<input type="text" placeholder="عنوان شعر" required>
+<textarea placeholder="متن شعر خود را بنویسید..." required></textarea>
+<button type="submit">ارسال شعر</button>
+</form>
+</section>
+
+<footer>
+<p>مکتب شعر | پاسدار زبان و ادب فارسی</p>
+<p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
+</footer>
+
+</body>
+</html>
