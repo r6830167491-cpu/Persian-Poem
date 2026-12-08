@@ -80,6 +80,28 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
 <p>مکتب شعر | پاسدار زبان و ادب فارسی</p>
 <p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
 </footer>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCcTcMbYoHgrerbz0yeZBjoAjyQT4j52b8",
+    authDomain: "persian-poem.firebaseapp.com",
+    projectId: "persian-poem",
+    storageBucket: "persian-poem.firebasestorage.app",
+    messagingSenderId: "1098339295295",
+    appId: "1:1098339295295:web:4babfbe7daba331926588a",
+    measurementId: "G-7R7NV701CW"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  </script>
 </body>
 </html>
