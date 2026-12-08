@@ -121,7 +121,7 @@ poemForm.addEventListener("submit", async (event) => {
 
   try {
     await addDoc(collection(db, "poems"), {
-      poetName: poetName,
+    authorName: poetName,
       title: poemTitle,
       content: poemContent,
       status: "pending",
