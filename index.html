@@ -68,11 +68,11 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
 <section id="submit">
 <h2>ارسال شعر</h2>
 <p>شعر خود را برای بررسی و انتشار ارسال کنید.</p>
-<form onsubmit="event.preventDefault();alert('برای انتشار شعر، در نسخه بعدی سامانه ارسال را راه‌اندازی می‌کنیم.');">
-<input type="text" placeholder="نام شاعر" required>
-<input type="text" placeholder="عنوان شعر" required>
-<textarea placeholder="متن شعر خود را بنویسید..." required></textarea>
-<button type="submit">ارسال شعر</button>
+  <form id="poemForm">
+  <input type="text" id="poetName" placeholder="نام شاعر" required>
+  <input type="text" id="poemTitle" placeholder="عنوان شعر" required>
+  <textarea id="poemContent" placeholder="متن شعر خود را بنویسید..." required></textarea>
+  <button type="submit">ارسال شعر</button>
 </form>
 </section>
 
@@ -84,6 +84,7 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -101,7 +102,40 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
   const analytics = getAnalytics(app);
+  
+const poemForm = document.getElementById("poemForm");
+
+poemForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const poetName = document.getElementById("poetName").value.trim();
+  const poemTitle = document.getElementById("poemTitle").value.trim();
+  const poemContent = document.getElementById("poemContent").value.trim();
+
+  if (!poetName || !poemTitle || !poemContent) {
+    alert("لطفاً تمام قسمت‌ها را تکمیل کنید.");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "poems"), {
+      poetName: poetName,
+      title: poemTitle,
+      content: poemContent,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    alert("شعر شما با موفقیت برای بررسی ارسال شد.");
+    poemForm.reset();
+
+  } catch (error) {
+    console.error(error);
+    alert("ارسال شعر ناموفق بود. دوباره تلاش کنید.");
+  }
+});
   </script>
 </body>
 </html>
