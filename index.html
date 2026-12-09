@@ -4,85 +4,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>مکتب شعر | گنجینه شعر فارسی</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f5ef;color:#30271f;font-family:Tahoma,sans-serif;line-height:2}
-header{background:#33251f;color:white;padding:28px 16px;text-align:center}
-header h1{font-size:32px;margin:0;color:#e8c58b}
-nav{background:#49372c;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:#eee4d5}
-.hero h2{font-size:27px;color:#70452d}
-button{background:#805637;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}
-section{padding:35px 20px;max-width:900px;margin:auto}
-h2{color:#805637}
-.poem{background:white;padding:20px;margin:15px 0;border-radius:12px;border:1px solid #e5d8c7}
-.poem h3{color:#9b6740}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #cbbba9;border-radius:8px;font-family:inherit}
-textarea{min-height:130px}
-footer{text-align:center;background:#33251f;color:white;padding:25px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f5ef;
+  color: #30271f;
+  font-family: Tahoma, sans-serif;
+  line-height: 2;
+}
+
+header {
+  background: #33251f;
+  color: white;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 32px;
+  margin: 0;
+  color: #e8c58b;
+}
+
+nav {
+  background: #49372c;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #eee4d5;
+}
+
+.hero h2 {
+  font-size: 27px;
+  color: #70452d;
+}
+
+button {
+  background: #805637;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #604027;
+}
+
+section {
+  padding: 35px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: #805637;
+}
+
+.poem {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 1px solid #e5d8c7;
+}
+
+.poem h3 {
+  color: #9b6740;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #cbbba9;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 130px;
+}
+
+footer {
+  text-align: center;
+  background: #33251f;
+  color: white;
+  padding: 25px;
+}
+
+.message {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.pending {
+  background: white;
+  border: 1px solid #e5d8c7;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+}
+
+.danger {
+  background: #a33b32;
+}
+
+.hidden {
+  display: none;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>مکتب شعر</h1>
-<p>خانه‌ای برای واژه‌ها، اندیشه‌ها و احساس‌ها</p>
+  <h1>مکتب شعر</h1>
+  <p>خانه‌ای برای واژه‌ها، اندیشه‌ها و احساس‌ها</p>
 </header>
 
 <nav>
-<a href="#home">خانه</a>
-<a href="#about">درباره ما</a>
-<a href="#poems">گنجینه اشعار</a>
-<a href="#submit">ارسال شعر</a>
+  <a href="#home">خانه</a>
+  <a href="#about">درباره ما</a>
+  <a href="#poems">گنجینه اشعار</a>
+  <a href="#submit">ارسال شعر</a>
+  <a href="#admin">مدیریت</a>
 </nav>
 
 <div class="hero" id="home">
-<h2>به جهان بی‌انتهای شعر خوش آمدید</h2>
-<p>جایی برای پاسداشت زبان فارسی و شکوفایی استعدادهای ادبی</p>
-<a href="#poems"><button>ورود به گنجینه اشعار</button></a>
+  <h2>به جهان بی‌انتهای شعر خوش آمدید</h2>
+  <p>جایی برای پاسداشت زبان فارسی و شکوفایی استعدادهای ادبی</p>
+  <a href="#poems">
+    <button>ورود به گنجینه اشعار</button>
+  </a>
 </div>
 
 <section id="about">
-<h2>درباره مکتب شعر</h2>
-<p>مکتب شعر فضایی برای گردهمایی دوستداران ادبیات فارسی است؛
-جایی که شاعران می‌توانند آثار خود را به اشتراک بگذارند،
-با یکدیگر آشنا شوند و در حفظ میراث ادبی بکوشند.</p>
+  <h2>درباره مکتب شعر</h2>
+  <p>
+    مکتب شعر فضایی برای گردهمایی دوستداران ادبیات فارسی است؛
+    جایی که شاعران می‌توانند آثار خود را به اشتراک بگذارند،
+    با یکدیگر آشنا شوند و در حفظ میراث ادبی بکوشند.
+  </p>
 </section>
 
 <section id="poems">
-<h2>گنجینه اشعار</h2>
-<div class="poem">
-<h3>شعر نخست</h3>
-<p>به نام آن‌که جان را روشنی داد<br>
-چراغ عشق را در دل برافروخت</p>
-</div>
-<div class="poem">
-<h3>شعر دوم</h3>
-<p>دلا در جست‌وجوی نور برخیز<br>
-که فردا از امید امروز خیزد</p>
-</div>
+  <h2>گنجینه اشعار</h2>
+
+  <div id="publishedPoems">
+    <div class="poem">
+      <h3>شعر نخست</h3>
+      <p>
+        به نام آن‌که جان را روشنی داد<br>
+        چراغ عشق را در دل برافروخت
+      </p>
+    </div>
+
+    <div class="poem">
+      <h3>شعر دوم</h3>
+      <p>
+        دلا در جست‌وجوی نور برخیز<br>
+        که فردا از امید امروز خیزد
+      </p>
+    </div>
+  </div>
 </section>
 
 <section id="submit">
-<h2>ارسال شعر</h2>
-<p>شعر خود را برای بررسی و انتشار ارسال کنید.</p>
+  <h2>ارسال شعر</h2>
+  <p>شعر خود را برای بررسی و انتشار ارسال کنید.</p>
+
   <form id="poemForm">
-  <input type="text" id="poetName" placeholder="نام شاعر" required>
-  <input type="text" id="poemTitle" placeholder="عنوان شعر" required>
-  <textarea id="poemContent" placeholder="متن شعر خود را بنویسید..." required></textarea>
-  <button type="submit">ارسال شعر</button>
-</form>
+    <input
+      type="text"
+      id="poetName"
+      placeholder="نام شاعر"
+      required
+    >
+
+    <input
+      type="text"
+      id="poemTitle"
+      placeholder="عنوان شعر"
+      required
+    >
+
+    <textarea
+      id="poemContent"
+      placeholder="متن شعر خود را بنویسید..."
+      required
+    ></textarea>
+
+    <button type="submit">ارسال شعر</button>
+  </form>
 </section>
 
 <section id="admin">
+
   <h2>پنل مدیریت مکتب شعر</h2>
 
   <div id="adminLogin">
+
     <h3>ورود مدیر</h3>
 
     <form id="adminLoginForm">
+
       <input
         type="email"
         id="adminEmail"
@@ -97,11 +243,16 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
         required
       >
 
-      <button type="submit">ورود به پنل مدیریت</button>
+      <button type="submit">
+        ورود به پنل مدیریت
+      </button>
+
     </form>
+
   </div>
 
   <div id="adminPanel" hidden>
+
     <h3>مدیریت اشعار</h3>
 
     <button type="button" id="adminLogout">
@@ -111,62 +262,53 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
     <div id="pendingPoems">
       در حال دریافت اشعار...
     </div>
+
   </div>
+
 </section>
 
 <footer>
-<p>مکتب شعر | پاسدار زبان و ادب فارسی</p>
-<p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
+  <p>مکتب شعر | پاسدار زبان و ادب فارسی</p>
+  <p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
 </footer>
+
 <script type="module">
-  
+
 import {
-  signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-document.getElementById("adminLoginBtn")
-  .addEventListener("click", async () => {
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    const email = document.getElementById("adminEmail").value;
-    const password = document.getElementById("adminPassword").value;
-    const message = document.getElementById("loginMessage");
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp,
+  query,
+  where,
+  getDocs,
+  doc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
+const firebaseConfig = {
+  apiKey: "AIzaSyCcTcMbYoHgrerbz0yeZBjoAjyQT4j52b8",
+  authDomain: "persian-poem.firebaseapp.com",
+  projectId: "persian-poem",
+  storageBucket: "persian-poem.firebasestorage.app",
+  messagingSenderId: "1098339295295",
+  appId: "1:1098339295295:web:4babfbe7daba331926588a",
+  measurementId: "G-7R7NV701CW"
+};
 
-      message.textContent = "ورود موفقیت‌آمیز بود!";
-      message.style.color = "green";
-
-    } catch (error) {
-      message.textContent = "ایمیل یا رمز عبور اشتباه است.";
-      message.style.color = "red";
-    }
-});
-
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCcTcMbYoHgrerbz0yeZBjoAjyQT4j52b8",
-    authDomain: "persian-poem.firebaseapp.com",
-    projectId: "persian-poem",
-    storageBucket: "persian-poem.firebasestorage.app",
-    messagingSenderId: "1098339295295",
-    appId: "1:1098339295295:web:4babfbe7daba331926588a",
-    measurementId: "G-7R7NV701CW"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 const auth = getAuth(app);
 
 const ADMIN_UID = "3yShjKVFRnf106xWWrR4lobN4yP2";
@@ -174,45 +316,65 @@ const ADMIN_UID = "3yShjKVFRnf106xWWrR4lobN4yP2";
 const adminLogin = document.getElementById("adminLogin");
 const adminPanel = document.getElementById("adminPanel");
 
+// ورود مدیر
 document.getElementById("adminLoginForm")
 .addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
 
   try {
+
     const result = await signInWithEmailAndPassword(
-      auth, email, password
+      auth,
+      email,
+      password
     );
 
     if (result.user.uid !== ADMIN_UID) {
       await signOut(auth);
       alert("شما اجازه ورود به پنل مدیریت را ندارید.");
     }
+
   } catch (error) {
-    alert("ورود ناموفق بود. ایمیل یا رمز عبور را بررسی کنید.");
+    console.error(error);
+    alert("ورود ناموفق بود. اطلاعات ورود را بررسی کنید.");
   }
+
 });
 
-onAuthStateChanged(auth, (user) => {
+// بررسی ورود
+onAuthStateChanged(auth, async (user) => {
+
   if (user && user.uid === ADMIN_UID) {
+
     adminLogin.hidden = true;
     adminPanel.hidden = false;
+
+    await loadPendingPoems();
+
   } else {
+
     adminLogin.hidden = false;
     adminPanel.hidden = true;
+
   }
+
 });
 
+// خروج مدیر
 document.getElementById("adminLogout")
-.addEventListener("click", () => signOut(auth));
+.addEventListener("click", async () => {
+  await signOut(auth);
+});
 
-  const analytics = getAnalytics(app);
-  
+// ارسال شعر
 const poemForm = document.getElementById("poemForm");
 
 poemForm.addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
   const poetName = document.getElementById("poetName").value.trim();
@@ -225,8 +387,9 @@ poemForm.addEventListener("submit", async (event) => {
   }
 
   try {
+
     await addDoc(collection(db, "poems"), {
-    authorName: poetName,
+      authorName: poetName,
       title: poemTitle,
       content: poemContent,
       status: "pending",
@@ -237,33 +400,161 @@ poemForm.addEventListener("submit", async (event) => {
     poemForm.reset();
 
   } catch (error) {
+
     console.error(error);
-    alert("ارسال شعر ناموفق بود. دوباره تلاش کنید.");
+    alert("ارسال شعر ناموفق بود.");
+
   }
+
 });
-  </script>
+
+// دریافت شعرهای در انتظار تأیید
+async function loadPendingPoems() {
+
+  const container = document.getElementById("pendingPoems");
+
+  container.textContent = "در حال دریافت اشعار...";
+
+  try {
+
+    const q = query(
+      collection(db, "poems"),
+      where("status", "==", "pending")
+    );
+
+    const snapshot = await getDocs(q);
+
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+      container.textContent = "شعر در انتظار تأیید وجود ندارد.";
+      return;
+    }
+
+    snapshot.forEach((poemDoc) => {
+
+      const poem = poemDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "pending";
+
+      const title = document.createElement("h3");
+      title.textContent = poem.title || "";
+
+      const author = document.createElement("p");
+      author.textContent = "شاعر: " + (poem.authorName || "");
+
+      const content = document.createElement("p");
+      content.style.whiteSpace = "pre-wrap";
+      content.textContent = poem.content || "";
+
+      const approve = document.createElement("button");
+      approve.textContent = "تأیید و انتشار";
+
+      approve.addEventListener("click", async () => {
+        await updatePoemStatus(poemDoc.id, "published");
+      });
+
+      const reject = document.createElement("button");
+      reject.textContent = "رد شعر";
+      reject.className = "danger";
+
+      reject.addEventListener("click", async () => {
+        await updatePoemStatus(poemDoc.id, "rejected");
+      });
+
+      card.append(title, author, content, approve, reject);
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error(error);
+    container.textContent = "خطا در دریافت اشعار. قوانین Firestore را بررسی کنید.";
+
+  }
+
+}
+
+// تغییر وضعیت شعر
+async function updatePoemStatus(id, status) {
+
+  try {
+
+    await updateDoc(doc(db, "poems", id), {
+      status: status
+    });
+
+    alert("وضعیت شعر تغییر کرد.");
+
+    await loadPendingPoems();
+
+    if (status === "published") {
+      await loadPublishedPoems();
+    }
+
+  } catch (error) {
+
+    console.error(error);
+    alert("تغییر وضعیت انجام نشد. دسترسی Firestore را بررسی کنید.");
+
+  }
+
+}
+
+// نمایش شعرهای تأییدشده
+async function loadPublishedPoems() {
+
+  const container = document.getElementById("publishedPoems");
+
+  try {
+
+    const q = query(
+      collection(db, "poems"),
+      where("status", "==", "published")
+    );
+
+    const snapshot = await getDocs(q);
+
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+      container.textContent = "هنوز شعری منتشر نشده است.";
+      return;
+    }
+
+    snapshot.forEach((poemDoc) => {
+
+      const poem = poemDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "poem";
+
+      const title = document.createElement("h3");
+      title.textContent = poem.title || "";
+
+      const author = document.createElement("p");
+      author.textContent = "شاعر: " + (poem.authorName || "");
+
+      const content = document.createElement("p");
+      content.style.whiteSpace = "pre-wrap";
+      content.textContent = poem.content || "";
+
+      card.append(title, author, content);
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+    console.error(error);
+  }
+
+}
+
+loadPublishedPoems();
+
+</script>
+
 </body>
-  
-<section id="admin-login" dir="rtl">
-  <h2>ورود به پنل مدیریت مکتب شعر</h2>
-
-  <input
-    type="email"
-    id="adminEmail"
-    placeholder="ایمیل مدیر"
-  >
-
-  <input
-    type="password"
-    id="adminPassword"
-    placeholder="رمز عبور"
-  >
-
-  <button id="adminLoginBtn">
-    ورود به پنل مدیریت
-  </button>
-
-  <p id="loginMessage"></p>
-</section>
-
 </html>
