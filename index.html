@@ -119,6 +119,30 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
 <p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
 </footer>
 <script type="module">
+  
+import {
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+document.getElementById("adminLoginBtn")
+  .addEventListener("click", async () => {
+
+    const email = document.getElementById("adminEmail").value;
+    const password = document.getElementById("adminPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+
+      message.textContent = "ورود موفقیت‌آمیز بود!";
+      message.style.color = "green";
+
+    } catch (error) {
+      message.textContent = "ایمیل یا رمز عبور اشتباه است.";
+      message.style.color = "red";
+    }
+});
+
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
@@ -219,4 +243,27 @@ poemForm.addEventListener("submit", async (event) => {
 });
   </script>
 </body>
+  
+<section id="admin-login" dir="rtl">
+  <h2>ورود به پنل مدیریت مکتب شعر</h2>
+
+  <input
+    type="email"
+    id="adminEmail"
+    placeholder="ایمیل مدیر"
+  >
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="رمز عبور"
+  >
+
+  <button id="adminLoginBtn">
+    ورود به پنل مدیریت
+  </button>
+
+  <p id="loginMessage"></p>
+</section>
+
 </html>
