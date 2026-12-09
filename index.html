@@ -76,6 +76,44 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
 </form>
 </section>
 
+<section id="admin">
+  <h2>پنل مدیریت مکتب شعر</h2>
+
+  <div id="adminLogin">
+    <h3>ورود مدیر</h3>
+
+    <form id="adminLoginForm">
+      <input
+        type="email"
+        id="adminEmail"
+        placeholder="ایمیل مدیر"
+        required
+      >
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="رمز عبور"
+        required
+      >
+
+      <button type="submit">ورود به پنل مدیریت</button>
+    </form>
+  </div>
+
+  <div id="adminPanel" hidden>
+    <h3>مدیریت اشعار</h3>
+
+    <button type="button" id="adminLogout">
+      خروج از حساب
+    </button>
+
+    <div id="pendingPoems">
+      در حال دریافت اشعار...
+    </div>
+  </div>
+</section>
+
 <footer>
 <p>مکتب شعر | پاسدار زبان و ادب فارسی</p>
 <p>تمامی حقوق محفوظ است © ۲۰۲۶</p>
