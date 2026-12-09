@@ -122,7 +122,8 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -141,6 +142,48 @@ footer{text-align:center;background:#33251f;color:white;padding:25px}
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  
+const auth = getAuth(app);
+
+const ADMIN_UID = "3yShjKVFRnf106xWWrR4lobN4yP2";
+
+const adminLogin = document.getElementById("adminLogin");
+const adminPanel = document.getElementById("adminPanel");
+
+document.getElementById("adminLoginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      alert("شما اجازه ورود به پنل مدیریت را ندارید.");
+    }
+  } catch (error) {
+    alert("ورود ناموفق بود. ایمیل یا رمز عبور را بررسی کنید.");
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user && user.uid === ADMIN_UID) {
+    adminLogin.hidden = true;
+    adminPanel.hidden = false;
+  } else {
+    adminLogin.hidden = false;
+    adminPanel.hidden = true;
+  }
+});
+
+document.getElementById("adminLogout")
+.addEventListener("click", () => signOut(auth));
+
   const analytics = getAnalytics(app);
   
 const poemForm = document.getElementById("poemForm");
